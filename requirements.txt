@@ -1,0 +1,7 @@
+beautifulsoup4>=4.12,<5
+fastapi>=0.115,<1
+langgraph>=1.0,<2
+python-dotenv>=1,<2
+requests>=2.32,<3
+streamlit>=1.40,<2
+uvicorn[standard]>=0.34,<1

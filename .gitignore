@@ -1,0 +1,24 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables and secrets
+.env
+
+# IDE files
+.vscode/
+
+# Local data and generated reports
+data/
+outputs/*
+!outputs/.gitkeep
+
+# Python package artifacts
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+.streamlit/
