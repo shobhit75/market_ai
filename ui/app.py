@@ -126,6 +126,8 @@ if submitted:
                     )
 
 with st.sidebar:
+    st.page_link("pages/1_Accelerated_Intraday.py", label="Accelerated intraday lab", icon="📉")
+    st.divider()
     st.subheader("Service status")
     if API_BASE_URL:
         st.caption(f"API: {API_BASE_URL}")
