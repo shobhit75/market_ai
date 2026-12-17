@@ -34,9 +34,15 @@ class LearningProfile:
     def focus(self) -> str:
         recent = self.history[-8:]
         recent_counts = {
-            "early fakeout entries": sum(x.get("classification") == "fakeout-zone entry" for x in recent),
-            "chasing an extended move": sum(x.get("classification") == "chased extended move" for x in recent),
-            "unconfirmed countertrend entries": sum(x.get("classification") == "unconfirmed countertrend entry" for x in recent),
+            "early fakeout entries": sum(
+                x.get("classification") == "fakeout-zone entry" for x in recent
+            ),
+            "chasing an extended move": sum(
+                x.get("classification") == "chased extended move" for x in recent
+            ),
+            "unconfirmed countertrend entries": sum(
+                x.get("classification") == "unconfirmed countertrend entry" for x in recent
+            ),
         }
         lifetime = {
             "early fakeout entries": self.early_fakeout_entries,
@@ -175,7 +181,12 @@ class IntradayEngine:
             closes=closes,
             setup_direction=direction,
             setup_name=rng.choice(
-                ["opening-range breakout", "VWAP reclaim/rejection", "failed range break", "trend pullback"]
+                [
+                    "opening-range breakout",
+                    "VWAP reclaim/rejection",
+                    "failed range break",
+                    "trend pullback",
+                ]
             ),
             trap_start=trap_start,
             trap_end=trap_end,
@@ -188,7 +199,9 @@ class IntradayEngine:
         if action not in {"long", "short", "wait"}:
             raise ValueError("action must be long, short, or wait")
         if not 0 <= bar < BAR_COUNT - TRADE_HORIZON:
-            raise ValueError("Advance the session before deciding; insufficient replay bars remain.")
+            raise ValueError(
+                "Advance the session before deciding; insufficient replay bars remain."
+            )
 
         entry = session.closes[bar]
         exit_bar = bar + TRADE_HORIZON
@@ -202,15 +215,18 @@ class IntradayEngine:
                 classification = "protected capital"
                 lesson = (
                     "You stayed out while the convincing impulse was inside its reversal window. "
-                    "That is a good process decision: wait for a completed close, retest, and a clear invalidation level."
+                    "That is a good process decision: wait for a completed close, retest, "
+                    "and a clear invalidation level."
                 )
                 decision_points = 2
                 self.profile.protected_waits += 1
             else:
                 classification = "stood aside"
                 lesson = (
-                    "No-trade is valid, but review whether the setup was genuinely unclear or whether "
-                    "fear kept you out. Define confirmation and invalidation before the next decision."
+                    "No-trade is valid, but review whether the setup was genuinely unclear "
+                    "or whether "
+                    "fear kept you out. Define confirmation and invalidation before the "
+                    "next decision."
                 )
                 decision_points = 1
             self.profile.discipline_points += decision_points
@@ -234,8 +250,10 @@ class IntradayEngine:
                 classification = "fakeout-zone entry"
                 self.profile.early_fakeout_entries += 1
                 lesson = (
-                    "The tape accelerated in the direction you chose, but the impulse was the trap. "
-                    "Do not equate speed with confirmation: wait for a completed-bar close and a retest."
+                    "The tape accelerated in the direction you chose, but the impulse was "
+                    "the trap. "
+                    "Do not equate speed with confirmation: wait for a completed-bar close "
+                    "and a retest."
                 )
                 decision_points = -2
             elif extended:
@@ -243,23 +261,28 @@ class IntradayEngine:
                 self.profile.chase_entries += 1
                 lesson = (
                     "You entered after price had travelled too far from its setup anchor. "
-                    "Wait for a pullback to a defined level or accept that the move has gone without you."
+                    "Wait for a pullback to a defined level or accept that the move has "
+                    "gone without you."
                 )
                 decision_points = -1
             elif not direction_matches:
                 classification = "unconfirmed countertrend entry"
                 self.profile.countertrend_entries += 1
                 lesson = (
-                    "You opposed the session context without confirmation. State what price evidence "
-                    "would invalidate the prevailing direction before attempting a countertrend trade."
+                    "You opposed the session context without confirmation. State what price "
+                    "evidence "
+                    "would invalidate the prevailing direction before attempting a "
+                    "countertrend trade."
                 )
                 decision_points = -1
             else:
                 classification = "planned-direction entry"
                 self.profile.disciplined_entries += 1
                 lesson = (
-                    "Your entry was aligned with the session context and outside the designed trap. "
-                    "Keep the same process: define risk first and never grade a decision by P/L alone."
+                    "Your entry was aligned with the session context and outside the "
+                    "designed trap. "
+                    "Keep the same process: define risk first and never grade a decision "
+                    "by P/L alone."
                 )
                 decision_points = 2
 
@@ -287,4 +310,11 @@ class IntradayEngine:
         return result
 
 
-__all__ = ["BAR_COUNT", "TRADE_HORIZON", "Debrief", "IntradayEngine", "LearningProfile", "MarketSession"]
+__all__ = [
+    "BAR_COUNT",
+    "TRADE_HORIZON",
+    "Debrief",
+    "IntradayEngine",
+    "LearningProfile",
+    "MarketSession",
+]
